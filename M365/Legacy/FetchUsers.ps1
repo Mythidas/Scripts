@@ -22,7 +22,7 @@ if ($TenantId) { $connectParams.TenantId = $TenantId }
 Connect-MgGraph @connectParams
 
 # Import friendly SKU names
-$skuCsvPath = "./SkuFriendlyNames.csv"
+$skuCsvPath = Join-Path $PSScriptRoot "SkuFriendlyNames.csv"
 $skuFriendly = Import-Csv $skuCsvPath
 $skuLookup = @{}
 foreach ($row in $skuFriendly) {

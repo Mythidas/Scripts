@@ -43,7 +43,7 @@
     Report / Hide log from a previous run. Required for Restore, optional for Hide.
 
 .PARAMETER OutputPath
-    Folder for the exported CSVs (created if missing). Default: Data next to this script.
+    Folder for the exported CSVs (created if missing). Default: M365/Data (the toolkit data folder, gitignored).
     Files are timestamped so a run never overwrites an earlier report or rollback source.
 
 .PARAMETER Force
@@ -83,7 +83,7 @@ param (
     [string]$CsvPath,
 
     [ValidateNotNullOrEmpty()]
-    [string]$OutputPath = (Join-Path $PSScriptRoot 'Data'),
+    [string]$OutputPath = (Join-Path $PSScriptRoot '../Data'),
 
     [switch]$Force
 )

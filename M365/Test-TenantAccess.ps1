@@ -49,7 +49,16 @@ param (
     [switch]$DeviceCode
 )
 
-Import-Module (Join-Path $PSScriptRoot 'Toolkit/CSToolkit.psd1')
+# Import-Module does not reload a module that is already loaded, so a pwsh window that imported an older toolkit keeps it.
+# Reload when the loaded copy is missing commands (this drops the cached sign-in; the script signs in again below).
+$toolkit = Join-Path $PSScriptRoot 'Toolkit/CSToolkit.psd1'
+Import-Module $toolkit
+$loaded = @((Get-Module CSToolkit).ExportedFunctions.Keys)
+if ((Import-PowerShellDataFile $toolkit).FunctionsToExport | Where-Object { $_ -notin $loaded }) {
+    Write-Host 'Reloading CSToolkit (this window had an older version loaded)...' -ForegroundColor Yellow
+    Remove-Module CSToolkit -Force
+    Import-Module $toolkit -Force
+}
 
 if (-not (Get-CSSession)) { Connect-CSPartner -DeviceCode:$DeviceCode | Out-Null }
 

@@ -21,7 +21,7 @@ Connect-ExchangeOnline
 # ---------------------------
 # 2 Import the friendly SKU CSV (same as your user script)
 # ---------------------------
-$skuCsvPath = "./SkuFriendlyNames.csv"
+$skuCsvPath = Join-Path $PSScriptRoot "SkuFriendlyNames.csv"
 $skuFriendly = Import-Csv $skuCsvPath
 
 $skuLookup = @{}
